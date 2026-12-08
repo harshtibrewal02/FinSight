@@ -1,0 +1,33 @@
+# Python runtime artifacts
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+
+# Git & IDE
+.git/
+.gitignore
+.claude/
+.agents/
+
+# Test artifacts
+.pytest_cache/
+tests/
+
+# Local runtime data (mounted as volumes in production)
+chroma_db/
+checkpoints.db
+checkpoints.db-shm
+checkpoints.db-wal
+logs/
+
+# Secrets — never bake into image
+.env
+
+# Dev/doc files
+README.md
+metadata/
+tasks.md
+scripts/

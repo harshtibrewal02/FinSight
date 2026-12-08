@@ -1,0 +1,28 @@
+version: "3.9"
+
+services:
+  app:
+    build:
+      context: .
+      args:
+        HF_TOKEN: ${HF_TOKEN}
+    container_name: finance-rag
+    restart: unless-stopped
+    ports:
+      - "8501:8501"
+    env_file:
+      - .env
+    volumes:
+      # Persist vector store, conversation memory, uploaded docs, and logs
+      # outside the container so data survives image rebuilds.
+      - ./chroma_db:/app/chroma_db
+      - ./checkpoints.db:/app/checkpoints.db
+      - ./logs:/app/logs
+      - ./data:/app/data
+      - ./metadata:/app/metadata
+    healthcheck:
+      test: ["CMD", "curl", "--fail", "http://localhost:8501/_stcore/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 60s
